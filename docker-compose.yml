@@ -1,0 +1,23 @@
+services:
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "5001:5000"
+      - "50051:50051"
+    environment:
+      - JWT_SECRET=supersecretkey123
+
+  chat-service:
+    build: ./chat-service
+    ports:
+      - "6000:6000"
+    environment:
+      - JWT_SECRET=supersecretkey123
+    depends_on:
+      - auth-service
+
+
+  mongo:
+    image: mongo
+    ports:
+      - "27017:27017"
